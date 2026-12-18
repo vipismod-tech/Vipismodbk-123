@@ -26,6 +26,7 @@
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       padding-bottom: 84px;
+      -webkit-tap-highlight-color: transparent;
     }
     svg { width: 20px; height: 20px; flex-shrink: 0; }
 
@@ -68,7 +69,6 @@
       gap: 12px;
     }
 
-    /* Header kiểu KABAN Cloud gốc */
     .header {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -85,11 +85,7 @@
       gap: 10px;
       flex-wrap: wrap;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; }
     .logo {
       width: 40px;
       height: 40px;
@@ -141,7 +137,6 @@
       color: #fff;
     }
 
-    /* Buttons & Inputs */
     .btn {
       border: 1px solid var(--border);
       background: var(--bg-card-2);
@@ -178,7 +173,6 @@
       font-size: 13px;
     }
 
-    /* Card */
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -192,11 +186,9 @@
     .muted { font-size: 12px; color: var(--muted); }
     .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
-    /* Sections */
     .section { display: none; flex-direction: column; gap: 12px; }
     .section.active { display: flex; }
 
-    /* Music Bar */
     .music-bar {
       display: flex;
       align-items: center;
@@ -207,7 +199,6 @@
       padding: 8px 10px;
     }
 
-    /* VMOS Frame */
     .vmos-box {
       display: none;
       flex-direction: column;
@@ -244,7 +235,6 @@
       height: calc(100vh - 50px);
     }
 
-    /* Bottom Navigation */
     .bottom-nav {
       position: fixed;
       left: 0;
@@ -279,7 +269,6 @@
       background: rgba(59, 130, 246, 0.14);
     }
 
-    /* Saved Chips */
     .chip-list { display: flex; flex-wrap: wrap; gap: 6px; }
     .chip {
       display: inline-flex;
@@ -292,16 +281,13 @@
       font-size: 12px;
       cursor: pointer;
     }
-    .chip.active { border-color: var(--primary); color: #93c5fd; }
 
-    /* Support Grid */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 8px;
     }
 
-    /* Floating Gemini AI Button */
     .gemini-fab {
       position: fixed;
       right: 14px;
@@ -354,7 +340,6 @@
 </head>
 <body>
   <div class="container">
-    <!-- HEADER -->
     <header class="header">
       <div class="header-top">
         <div class="brand">
@@ -369,18 +354,17 @@
         </div>
         <div class="header-actions">
           <div class="theme-switch">
-            <button class="theme-btn active" data-theme="default">Thường</button>
-            <button class="theme-btn" data-theme="ios">Hiện đại</button>
-            <button class="theme-btn" data-theme="rainbow">Rainbow</button>
+            <button type="button" class="theme-btn active" data-theme="default">Thường</button>
+            <button type="button" class="theme-btn" data-theme="ios">Hiện đại</button>
+            <button type="button" class="theme-btn" data-theme="rainbow">Rainbow</button>
           </div>
-          <button class="btn" id="btnDeviceInfo">Thiết bị</button>
-          <button class="btn btn-primary" id="btnAuthQuick">Đăng nhập</button>
+          <button type="button" class="btn" id="btnDeviceInfo">Thiết bị</button>
+          <button type="button" class="btn btn-primary" id="btnAuthQuick">Đăng nhập</button>
         </div>
       </div>
 
-      <!-- Music Bar -->
       <div class="music-bar">
-        <button class="btn btn-primary" id="btnPlayMusic" style="padding:6px 10px;">▶</button>
+        <button type="button" class="btn btn-primary" id="btnPlayMusic" style="padding:6px 10px;">▶</button>
         <div style="flex:1;">
           <div style="font-size:12.5px;font-weight:700;">Ngày Hôm Qua Cô Đơn</div>
           <div class="muted" id="musicStatus">Nhạc nền tích hợp • Bấm ▶ để phát</div>
@@ -396,8 +380,8 @@
         <div class="muted">Các file và link được đồng bộ trực tiếp trên VIPISMOD-CLUOD.</div>
         <input class="input" id="fileSearch" placeholder="Tìm kiếm file, script, link..." />
         <div class="row">
-          <button class="btn btn-vmos" id="btnQuickVmosFromHome">📱 Lấy máy VMOS (meows.vn)</button>
-          <button class="btn btn-green" id="btnOpenCloudTab">Mở mục Cluod Phone</button>
+          <button type="button" class="btn btn-vmos" id="btnQuickVmosFromHome">📱 Lấy máy VMOS (meows.vn)</button>
+          <button type="button" class="btn btn-green" id="btnOpenCloudTab">Mở mục Cluod Phone</button>
         </div>
       </div>
     </section>
@@ -408,7 +392,7 @@
         <h3>Phần Thưởng (+50 điểm / link)</h3>
         <div class="muted">Hoàn thành nhiệm vụ link bên dưới để nhận điểm vào tài khoản VIPISMOD-CLUOD.</div>
         <div class="row">
-          <button class="btn btn-primary" id="btnClaimReward">Nhận +50 điểm thưởng</button>
+          <button type="button" class="btn btn-primary" id="btnClaimReward">Nhận +50 điểm thưởng</button>
           <span class="muted" id="rewardText">Số dư hiện tại: 50 điểm</span>
         </div>
       </div>
@@ -421,19 +405,18 @@
         <div class="muted">Bấm <strong>Lấy máy VMOS</strong> để mở trực tiếp khung hình <code>https://meows.vn/client/cloud-manager</code> ngay tại web.</div>
 
         <div class="row">
-          <button class="btn btn-vmos" id="btnGetVmos">🚀 Lấy máy VMOS</button>
-          <button class="btn" id="btnToggleFs">⛶ Toàn màn hình</button>
+          <button type="button" class="btn btn-vmos" id="btnGetVmos">🚀 Lấy máy VMOS</button>
+          <button type="button" class="btn" id="btnToggleFs">⛶ Toàn màn hình</button>
           <a class="btn" href="https://meows.vn/client/cloud-manager" target="_blank" rel="noopener">↗ Mở tab mới</a>
         </div>
 
-        <!-- Khung hình nhúng trực tiếp meows.vn/client/cloud-manager -->
         <div id="vmosBox" class="vmos-box">
           <div class="vmos-toolbar">
             <span id="vmosTitle">🌐 https://meows.vn/client/cloud-manager</span>
             <div class="row">
-              <button class="btn" id="btnReloadVmos" style="padding:4px 8px;font-size:11px;">↻ Tải lại</button>
-              <button class="btn" id="btnExitVmosFs" style="padding:4px 8px;font-size:11px;">Thu nhỏ</button>
-              <button class="btn" id="btnCloseVmos" style="padding:4px 8px;font-size:11px;">✕ Đóng</button>
+              <button type="button" class="btn" id="btnReloadVmos" style="padding:4px 8px;font-size:11px;">↻ Tải lại</button>
+              <button type="button" class="btn" id="btnExitVmosFs" style="padding:4px 8px;font-size:11px;">Thu nhỏ</button>
+              <button type="button" class="btn" id="btnCloseVmos" style="padding:4px 8px;font-size:11px;">✕ Đóng</button>
             </div>
           </div>
           <iframe
@@ -447,12 +430,12 @@
 
         <div class="row" style="margin-top:6px;">
           <input class="input" id="customCloudUrl" placeholder="Hoặc dán link Cloud Phone khác để mở ngay trên web..." style="flex:1;min-width:190px;" />
-          <button class="btn btn-primary" id="btnOpenCustomUrl">Mở link</button>
+          <button type="button" class="btn btn-primary" id="btnOpenCustomUrl">Mở link</button>
         </div>
 
         <div class="row">
           <input class="input" id="machineNameInput" placeholder="Đổi tên máy (vd: vmos1, vmos2, vs1, vs2)" value="vmos1" style="flex:1;min-width:180px;" />
-          <button class="btn btn-green" id="btnSaveMachine">Lưu máy</button>
+          <button type="button" class="btn btn-green" id="btnSaveMachine">Lưu máy</button>
         </div>
         <div class="chip-list" id="savedMachines"></div>
       </div>
@@ -478,12 +461,12 @@
       <div class="card">
         <h3>Khác &amp; Tiện Ích</h3>
         <div class="grid-3">
-          <button class="btn">🧩 Lắp Ghép Vô Tận</button>
-          <button class="btn">🎣 Câu Cá Vạn Cân</button>
-          <button class="btn">⚡ Geometry Dash</button>
-          <button class="btn">🐍 Rắn Săn Mồi Neon</button>
-          <button class="btn">💣 Dò Mìn Kho Báu</button>
-          <button class="btn">🃏 Lật Thẻ Trí Nhớ</button>
+          <button type="button" class="btn">🧩 Lắp Ghép Vô Tận</button>
+          <button type="button" class="btn">🎣 Câu Cá Vạn Cân</button>
+          <button type="button" class="btn">⚡ Geometry Dash</button>
+          <button type="button" class="btn">🐍 Rắn Săn Mồi Neon</button>
+          <button type="button" class="btn">💣 Dò Mìn Kho Báu</button>
+          <button type="button" class="btn">🃏 Lật Thẻ Trí Nhớ</button>
         </div>
       </div>
     </section>
@@ -494,7 +477,7 @@
         <h3>Hỗ Trợ VIPISMOD-CLUOD</h3>
         <div class="grid-3">
           <a class="btn" href="https://www.tiktok.com/@h.phongkkk123" target="_blank" rel="noopener">TikTok: h.phongkkk123</a>
-          <button class="btn" onclick="alert('Discord: kinkk')">Discord: kinkk</button>
+          <button type="button" class="btn" id="btnDiscord">Discord: kinkk</button>
           <a class="btn btn-primary" href="https://t.me/vipismod" target="_blank" rel="noopener">Telegram: vipismod</a>
         </div>
       </div>
@@ -513,21 +496,21 @@
 
   <!-- BOTTOM NAV -->
   <nav class="bottom-nav">
-    <button class="nav-item active" data-tab="files">📁<span>Kho File</span></button>
-    <button class="nav-item" data-tab="rewards">🎁<span>Thưởng</span></button>
-    <button class="nav-item" data-tab="cloud">📱<span>Cluod</span></button>
-    <button class="nav-item" data-tab="rank">🏆<span>Xếp Hạng</span></button>
-    <button class="nav-item" data-tab="other">🎮<span>Khác</span></button>
-    <button class="nav-item" data-tab="support">💬<span>Hỗ Trợ</span></button>
-    <button class="nav-item" data-tab="account">👤<span>Tài Khoản</span></button>
+    <button type="button" class="nav-item active" data-tab="files">📁<span>Kho File</span></button>
+    <button type="button" class="nav-item" data-tab="rewards">🎁<span>Thưởng</span></button>
+    <button type="button" class="nav-item" data-tab="cloud">📱<span>Cluod</span></button>
+    <button type="button" class="nav-item" data-tab="rank">🏆<span>Xếp Hạng</span></button>
+    <button type="button" class="nav-item" data-tab="other">🎮<span>Khác</span></button>
+    <button type="button" class="nav-item" data-tab="support">💬<span>Hỗ Trợ</span></button>
+    <button type="button" class="nav-item" data-tab="account">👤<span>Tài Khoản</span></button>
   </nav>
 
   <!-- GEMINI AI CHAT -->
-  <button class="gemini-fab" id="geminiFab">Gemini AI</button>
+  <button type="button" class="gemini-fab" id="geminiFab">Gemini AI</button>
   <div class="gemini-panel" id="geminiPanel">
     <div style="padding:10px 12px;background:#1a2035;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);">
       <strong style="font-size:13px;">Gemini AI</strong>
-      <button class="btn" id="geminiClose" style="padding:3px 8px;font-size:11px;">✕</button>
+      <button type="button" class="btn" id="geminiClose" style="padding:3px 8px;font-size:11px;">✕</button>
     </div>
     <div style="padding:8px 10px;border-bottom:1px solid var(--border);">
       <input class="input" id="geminiKey" type="password" placeholder="Dán Gemini API Key (tùy chọn)" style="padding:6px 8px;font-size:11.5px;" />
@@ -542,45 +525,55 @@
   </div>
 
   <script>
-    const MEOWS_URL = 'https://meows.vn/client/cloud-manager';
-    let points = Number(localStorage.getItem('vipismod_pts') || 50);
-    let machines = JSON.parse(localStorage.getItem('vipismod_machines') || '[{"name":"vmos1","url":"https://meows.vn/client/cloud-manager"}]');
+    (function () {
+      const MEOWS_URL = 'https://meows.vn/client/cloud-manager';
 
-    // Chuyển tab
-    function switchTab(tab) {
-      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-      const sec = document.getElementById('sec-' + tab);
-      const nav = document.querySelector(`.nav-item[data-tab="${tab}"]`);
-      if (sec) sec.classList.add('active');
-      if (nav) nav.classList.add('active');
-    }
-    document.querySelectorAll('.nav-item').forEach(btn => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-    });
+      function safeGet(key, fallback) {
+        try { return localStorage.getItem(key) ?? fallback; } catch (_) { return fallback; }
+      }
+      function safeSet(key, val) {
+        try { localStorage.setItem(key, val); } catch (_) {}
+      }
+      function safeParse(str, fallback) {
+        try {
+          const parsed = JSON.parse(str);
+          return Array.isArray(parsed) ? parsed : fallback;
+        } catch (_) {
+          return fallback;
+        }
+      }
 
-    // Đổi giao diện Thường / Hiện đại / Rainbow
-    document.querySelectorAll('.theme-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        document.body.className = btn.dataset.theme === 'default' ? '' : 'theme-' + btn.dataset.theme;
-      });
-    });
+      let points = Number(safeGet('vipismod_pts', '50'));
+      if (Number.isNaN(points)) points = 50;
 
-    // Điểm thưởng
-    function syncPoints() {
-      localStorage.setItem('vipismod_pts', String(points));
-      document.getElementById('rewardText').textContent = `Số dư hiện tại: ${points} điểm`;
-      document.getElementById('rankMyPts').textContent = `${points} điểm`;
-      document.getElementById('accPointsText').textContent = `Số dư điểm: ${points} điểm`;
-    }
-    document.getElementById('btnClaimReward').onclick = () => {
-      points += 50;
-      syncPoints();
-    };
-    syncPoints();
+      let machines = safeParse(safeGet('vipismod_machines', ''), [
+        { name: 'vmos1', url: MEOWS_URL }
+      ]);
 
-    // Thiết bị
-    const deviceSummary = `${navigator.platform || 'Mobile'} • ${navigator.hardwareConcurrency || '?'} CPU cores • ${screen.width}x${screen.height}`;
-    document.getElementById('accDeviceText').textContent = 'Thiết bị: ' + deviceSummary
+      function init() {
+        // Chuyển tab
+        function switchTab(tab) {
+          document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+          document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+          const sec = document.getElementById('sec-' + tab);
+          const nav = document.querySelector(`.nav-item[data-tab="${tab}"]`);
+          if (sec) sec.classList.add('active');
+          if (nav) nav.classList.add('active');
+        }
+        document.querySelectorAll('.nav-item').forEach(btn => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        // Đổi giao diện Thường / Hiện đại / Rainbow
+        document.querySelectorAll('.theme-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.body.className = btn.dataset.theme === 'default' ? '' : 'theme-' + btn.dataset.theme;
+          });
+        });
+
+        // Điểm thưởng
+        function syncPoints() {
+          safeSet('vipismod_pts', String(points));
+          const rt =
